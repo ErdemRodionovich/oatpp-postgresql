@@ -142,7 +142,7 @@ v_int64 Deserializer::deInt(const InData& data) {
     case INT8OID: return deInt8(data);
     case TIMESTAMPOID: return deInt8(data);
   }
-  throw std::runtime_error("[oatpp::postgresql::mapping::Deserializer::deInt()]: Error. Unknown OID.");
+  throw std::runtime_error("[oatpp::postgresql::mapping::Deserializer::deInt()]: Error. Unknown OID: " + std::to_string(data.oid));
 }
 
 oatpp::Void Deserializer::deserializeString(const Deserializer* _this, const InData& data, const Type* type) {
@@ -159,7 +159,7 @@ oatpp::Void Deserializer::deserializeString(const Deserializer* _this, const InD
     case VARCHAROID: return oatpp::String(data.data, data.size);
   }
 
-  throw std::runtime_error("[oatpp::postgresql::mapping::Deserializer::deserializeString()]: Error. Unknown OID.");
+  throw std::runtime_error("[oatpp::postgresql::mapping::Deserializer::deserializeString()]: Error. Unknown OID: " + std::to_string(data.oid));
 
 }
 
@@ -183,7 +183,7 @@ oatpp::Void Deserializer::deserializeFloat32(const Deserializer* _this, const In
     }
   }
 
-  throw std::runtime_error("[oatpp::postgresql::mapping::Deserializer::deserializeFloat32()]: Error. Unknown OID.");
+  throw std::runtime_error("[oatpp::postgresql::mapping::Deserializer::deserializeFloat32()]: Error. Unknown OID: " + std::to_string(data.oid));
 
 }
 
@@ -207,7 +207,7 @@ oatpp::Void Deserializer::deserializeFloat64(const Deserializer* _this, const In
     }
   }
 
-  throw std::runtime_error("[oatpp::postgresql::mapping::Deserializer::deserializeFloat32()]: Error. Unknown OID.");
+  throw std::runtime_error("[oatpp::postgresql::mapping::Deserializer::deserializeFloat32()]: Error. Unknown OID: " + std::to_string(data.oid));
 
 }
 
@@ -227,7 +227,7 @@ oatpp::Void Deserializer::deserializeBoolean(const Deserializer* _this, const In
     case INT8OID: return oatpp::Boolean((bool) deInt(data));
   }
 
-  throw std::runtime_error("[oatpp::postgresql::mapping::Deserializer::deserializeBoolean()]: Error. Unknown OID.");
+  throw std::runtime_error("[oatpp::postgresql::mapping::Deserializer::deserializeBoolean()]: Error. Unknown OID: " + std::to_string(data.oid));
 
 }
 
@@ -309,7 +309,7 @@ oatpp::Void Deserializer::deserializeAny(const Deserializer* _this, const InData
 
   const Type* valueType = guessAnyType(data);
   if(valueType == nullptr) {
-    throw std::runtime_error("[oatpp::postgresql::mapping::Deserializer::deserializeAny()]: Error. Unknown OID.");
+    throw std::runtime_error("[oatpp::postgresql::mapping::Deserializer::deserializeAny()]: Error. Unknown OID: " + std::to_string(data.oid));
   }
 
   auto value = _this->deserialize(data, valueType);
